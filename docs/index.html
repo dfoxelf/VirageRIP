@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>VirageRIP development guide</title>
+  <link rel="stylesheet" href="../web/virage.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="container wordmark">Virage<span>RIP</span></div>
+  </header>
+  <main class="container">
+    <h1>Development guide</h1>
+    <section class="panel" aria-labelledby="architecture">
+      <h2 id="architecture">Print pipeline</h2>
+      <p>PAPPL will expose a driverless IPP queue. VirageRIP will process the incoming raster and generate the Epson print stream. The browser manager will share profiles and queue settings across Windows, macOS, and Linux.</p>
+    </section>
+    <section class="panel" aria-labelledby="milestone">
+      <h2 id="milestone">First milestone</h2>
+      <p>Validate the PAPPL process and browser resources on all three platforms. Then register one local IPP queue and capture a single print job to a file.</p>
+      <p><a href="https://www.msweet.org/pappl/pappl.html#the-raster-printing-callbacks">PAPPL raster callbacks</a></p>
+    </section>
+  </main>
+</body>
+</html>

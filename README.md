@@ -1,0 +1,42 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/virage-dark.png">
+  <img src="docs/assets/virage-light.png" alt="VirageRIP" width="640">
+</picture>
+
+# VirageRIP
+
+[![CI](https://github.com/dfoxelf/VirageRIP/actions/workflows/ci.yml/badge.svg)](https://github.com/dfoxelf/VirageRIP/actions/workflows/ci.yml)
+
+A cross-platform Epson RIP built on PAPPL for Windows, macOS, and Linux.
+The project aims to let users print from their usual applications through IPP,
+without installing a VirageRIP PPD. Printers, paper profiles, and curves will
+be managed in a shared browser interface.
+
+The initial build starts a local PAPPL HTTP listener and serves the branded
+interface. The next milestone is a local IPP queue that captures one print job
+to a file.
+
+## Development
+
+The [CI workflow](.github/workflows/ci.yml) builds PAPPL and VirageRIP and
+checks the local web interface on all three platforms. Use the same PAPPL
+dependency setup as CI when building locally. With PAPPL available, run:
+
+```sh
+cmake -S . -B build
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+```
+
+On Windows, configure with `-A x64 -DPAPPL_SOURCE_DIR=<path>` and use the PAPPL
+source tree built by its Visual Studio solution. On macOS and Linux, CMake finds
+PAPPL via `pkg-config`.
+
+Run the built executable with the `web` directory as its argument and open the
+local URL it prints. Open [docs/index.html](docs/index.html) locally to view the
+styled development guide.
+
+## License
+
+GPL-3.0-only. See the [original VirageRIP design guide](docs/style/STYLE_GUIDE_RU.txt)
+for the approved typography, colors, and print template.

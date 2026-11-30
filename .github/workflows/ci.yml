@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            runner: windows-2022
+          - name: macOS arm64
+            runner: macos-15
+          - name: Linux x64
+            runner: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check out PAPPL 1.4.12
+        uses: actions/checkout@v7
+        with:
+          repository: michaelrsweet/pappl
+          ref: v1.4.12
+          path: .deps/pappl
+          persist-credentials: false
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libcups2-dev libavahi-client-dev libssl-dev zlib1g-dev pkgconf
+
+      - name: Install macOS dependencies
+        if: runner.os == 'macOS'
+        run: |
+          brew install pkgconf openssl@3
+          echo "PKG_CONFIG_PATH=$(brew --prefix openssl@3)/lib/pkgconfig" >> "$GITHUB_ENV"
+
+      - name: Build and install PAPPL on Unix
+        if: runner.os != 'Windows'
+        working-directory: .deps/pappl
+        shell: bash
+        run: |
+          prefix="$RUNNER_TEMP/pappl"
+          ./configure --prefix="$prefix" --with-tls=openssl --disable-libjpeg --disable-libpng --disable-libusb --disable-libpam
+          make -j 4
+          make install
+          echo "PKG_CONFIG_PATH=$prefix/lib/pkgconfig:$prefix/lib64/pkgconfig:${PKG_CONFIG_PATH:-}" >> "$GITHUB_ENV"
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            echo "LD_LIBRARY_PATH=$prefix/lib:$prefix/lib64:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build PAPPL on Windows
+        if: runner.os == 'Windows'
+        working-directory: .deps/pappl/vcnet
+        shell: pwsh
+        run: |
+          nuget restore packages.config -PackagesDirectory packages -NonInteractive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $msbuild = & $vswhere -latest -products '*' -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
+          if (-not $msbuild) { throw 'MSBuild was not found' }
+          & $msbuild libpappl1.vcxproj /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+
+      - name: Configure VirageRIP on Windows
+        if: runner.os == 'Windows'
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 "-DPAPPL_SOURCE_DIR=${{ github.workspace }}/.deps/pappl"
+
+      - name: Configure VirageRIP on Unix
+        if: runner.os != 'Windows'
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VirageRIP
+        run: cmake --build build --config Release --parallel
+
+      - name: Test VirageRIP
+        run: ctest --test-dir build -C Release --output-on-failure
