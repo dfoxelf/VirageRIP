@@ -99,4 +99,7 @@ jobs:
 
       - name: Verify macOS binary architecture
         if: runner.os == 'macOS'
-        run: lipo -verify_arch "${{ matrix.architecture }}" build/viragerip
+        run: |
+          architecture="$(lipo -archs build/viragerip)"
+          echo "VirageRIP binary architecture: $architecture"
+          test "$architecture" = "${{ matrix.architecture }}"
