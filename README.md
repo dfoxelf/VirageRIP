@@ -19,7 +19,11 @@ to a file.
 ## Development
 
 The [CI workflow](.github/workflows/ci.yml) builds PAPPL 1.4.13 and VirageRIP on
-all three platforms. It applies a [small listener fix](patches/pappl-1.4.13-listener.patch)
+Windows x64, macOS arm64, macOS x86_64 (Intel), and Linux x64. Windows x64 CI
+compiles on GitHub's Windows Server 2022 image using Visual Studio 2022.
+Windows 11 x64 is the client target for runtime and printing checks.
+
+CI applies a [small listener fix](patches/pappl-1.4.13-listener.patch)
 before building PAPPL so it only pauses new connections at the client limit.
 Use the same PAPPL dependency setup when building locally.
 

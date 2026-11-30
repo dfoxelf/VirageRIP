@@ -19,10 +19,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Windows x64
+          - name: Windows x64 (Server 2022 build host)
             runner: windows-2022
           - name: macOS arm64
             runner: macos-15
+            architecture: arm64
+          - name: macOS x86_64
+            runner: macos-15-intel
+            architecture: x86_64
           - name: Linux x64
             runner: ubuntu-24.04
 
@@ -92,3 +96,7 @@ jobs:
 
       - name: Build VirageRIP
         run: cmake --build build --config Release --parallel
+
+      - name: Verify macOS binary architecture
+        if: runner.os == 'macOS'
+        run: lipo -verify_arch "${{ matrix.architecture }}" build/viragerip
