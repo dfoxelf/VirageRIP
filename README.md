@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/viragerip-logo-dark.png">
-  <img src="docs/assets/viragerip-logo-light.png" alt="VirageRIP" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/viragerip-banner-dark.png">
+  <img src="docs/assets/viragerip-banner-light.png" alt="VirageRIP" width="760">
 </picture>
 
 # VirageRIP
