@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/virage-tone-curves-dark.png">
-  <img src="docs/assets/virage-tone-curves-light.png" alt="VirageRIP logo with two tone curves forming a V" width="760">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/viragerip-logo-dark.png">
+  <img src="docs/assets/viragerip-logo-light.png" alt="VirageRIP" width="640">
 </picture>
 
 # VirageRIP
