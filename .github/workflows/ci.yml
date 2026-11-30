@@ -56,6 +56,9 @@ jobs:
         shell: bash
         run: |
           prefix="$RUNNER_TEMP/pappl"
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            export CFLAGS="${CFLAGS:-} -arch $(uname -m)"
+          fi
           ./configure --prefix="$prefix" --with-tls=openssl --disable-libjpeg --disable-libpng --disable-libusb --disable-libpam
           make -j 4
           make install

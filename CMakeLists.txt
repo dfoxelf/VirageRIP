@@ -14,13 +14,19 @@ if(WIN32)
   find_library(PAPPL_LIBRARY NAMES libpappl1 HINTS "${PAPPL_RUNTIME_DIR}" REQUIRED)
   target_include_directories(viragerip PRIVATE "${PAPPL_INCLUDE_DIR}" "${CUPS_INCLUDE_DIR}")
   target_link_libraries(viragerip PRIVATE "${PAPPL_LIBRARY}")
-  file(GLOB PAPPL_RUNTIME_DLLS CONFIGURE_DEPENDS "${PAPPL_RUNTIME_DIR}/*.dll")
-  if(PAPPL_RUNTIME_DLLS)
-    add_custom_command(TARGET viragerip POST_BUILD
-      COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-        ${PAPPL_RUNTIME_DLLS} "$<TARGET_FILE_DIR:viragerip>"
-      VERBATIM)
-  endif()
+  set(NUGET_BIN "${PAPPL_SOURCE_DIR}/vcnet/packages")
+  add_custom_command(TARGET viragerip POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+      "${PAPPL_RUNTIME_DIR}/libpappl1.dll"
+      "${NUGET_BIN}/libcups2_native.redist.2.4.20/build/native/bin/x64/Release/libcups2.dll"
+      "${NUGET_BIN}/libcups2_native.redist.2.4.20/build/native/bin/x64/Release/regex.dll"
+      "${NUGET_BIN}/libjpeg-turbo-v142.2.0.4.3/build/native/bin/x64/v142/Release/jpeg62.dll"
+      "${NUGET_BIN}/libpng_native.redist.1.6.30/build/native/bin/x64/Release/libpng16.dll"
+      "${NUGET_BIN}/libressl_native.redist.3.7.3/build/native/bin/x64/Release/crypto.dll"
+      "${NUGET_BIN}/libressl_native.redist.3.7.3/build/native/bin/x64/Release/ssl.dll"
+      "${NUGET_BIN}/zlib_native.redist.1.2.11/build/native/bin/x64/Release/zlib.dll"
+      "$<TARGET_FILE_DIR:viragerip>"
+    VERBATIM)
 else()
   find_package(PkgConfig REQUIRED)
   pkg_check_modules(PAPPL REQUIRED IMPORTED_TARGET pappl>=1.4.12)

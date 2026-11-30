@@ -36,7 +36,10 @@ def main(executable, web_directory):
                         except (urllib.error.URLError, TimeoutError):
                             pass
                     time.sleep(0.1)
-                raise RuntimeError(output.read_text(encoding="utf-8", errors="replace"))
+                raise RuntimeError(
+                    f"PAPPL server exit status: {server.poll()}\n"
+                    + output.read_text(encoding="utf-8", errors="replace")
+                )
             finally:
                 if server.poll() is None:
                     server.terminate()
