@@ -18,7 +18,7 @@ to a file.
 
 ## Development
 
-The [CI workflow](.github/workflows/ci.yml) builds PAPPL and VirageRIP and
+The [CI workflow](.github/workflows/ci.yml) builds PAPPL 1.4.13 and VirageRIP and
 checks the local web interface on all three platforms. Use the same PAPPL
 dependency setup as CI when building locally. With PAPPL available, run:
 
