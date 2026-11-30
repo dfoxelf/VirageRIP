@@ -9,6 +9,8 @@
   navy and orange design and typography. Browser pages and HTML documentation
   share the theme in `web/virage.css` and follow the user's color scheme.
   Supply a light and dark brand banner for the GitHub README.
+  Use the approved Inno Setup ribbons as the README banner artwork. Preserve
+  the upper and lower bands and the shaded orange ribbon with smooth edges.
 - Keep reference captures, private research, credentials, and build outputs
   outside the public source tree. Preserve authorship and licenses when
   bringing in existing code or artwork.
