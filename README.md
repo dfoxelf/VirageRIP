@@ -18,14 +18,16 @@ to a file.
 
 ## Development
 
-The [CI workflow](.github/workflows/ci.yml) builds PAPPL 1.4.13 and VirageRIP and
-checks the local web interface on all three platforms. Use the same PAPPL
-dependency setup as CI when building locally. With PAPPL available, run:
+The [CI workflow](.github/workflows/ci.yml) builds PAPPL 1.4.13 and VirageRIP on
+all three platforms. It applies a [small listener fix](patches/pappl-1.4.13-listener.patch)
+before building PAPPL so it only pauses new connections at the client limit.
+Use the same PAPPL dependency setup when building locally.
+
+With PAPPL available, run:
 
 ```sh
 cmake -S . -B build
 cmake --build build --config Release
-ctest --test-dir build -C Release --output-on-failure
 ```
 
 On Windows, configure with `-A x64 -DPAPPL_SOURCE_DIR=<path>` and use the PAPPL

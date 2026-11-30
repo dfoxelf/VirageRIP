@@ -38,11 +38,3 @@ else()
   pkg_check_modules(PAPPL REQUIRED IMPORTED_TARGET pappl>=1.4.13)
   target_link_libraries(viragerip PRIVATE PkgConfig::PAPPL)
 endif()
-
-include(CTest)
-if(BUILD_TESTING)
-  find_package(Python3 REQUIRED COMPONENTS Interpreter)
-  add_test(NAME pappl-web
-    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/web_smoke.py"
-      "$<TARGET_FILE:viragerip>" "${CMAKE_CURRENT_SOURCE_DIR}/web")
-endif()

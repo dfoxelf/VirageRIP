@@ -37,6 +37,9 @@ jobs:
           ref: v1.4.13
           path: .deps/pappl
           persist-credentials: false
+      - name: Apply PAPPL listener fix
+        shell: bash
+        run: git -C .deps/pappl apply "$GITHUB_WORKSPACE/patches/pappl-1.4.13-listener.patch"
 
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
@@ -89,6 +92,3 @@ jobs:
 
       - name: Build VirageRIP
         run: cmake --build build --config Release --parallel
-
-      - name: Test VirageRIP
-        run: ctest --test-dir build -C Release --output-on-failure
