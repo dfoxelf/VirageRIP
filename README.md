@@ -1,7 +1,9 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/viragerip-banner-installer-dark.png">
-  <img src="docs/assets/viragerip-banner-installer-light.png" alt="VirageRIP" width="760">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/viragerip-banner-installer-dark.png">
+    <img src="docs/assets/viragerip-banner-installer-light.png" alt="VirageRIP" width="760">
+  </picture>
+</p>
 
 # VirageRIP
 
